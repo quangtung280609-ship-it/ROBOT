@@ -1,0 +1,168 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101820;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.app {
+  width: 100%;
+  max-width: 430px;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.status {
+  text-align: center;
+  padding: 12px;
+  border-radius: 10px;
+  background: #222f3e;
+  margin-bottom: 16px;
+  font-weight: bold;
+}
+
+.status.connected {
+  background: #146c43;
+}
+
+.status.disconnected {
+  background: #842029;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  color: white;
+  background: #34495e;
+  box-shadow: 0 4px 0 #1f2d3a;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1f2d3a;
+}
+
+.connect-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.connect-btn {
+  background: #0d6efd;
+}
+
+.disconnect-btn {
+  background: #dc3545;
+}
+
+.control-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.forward {
+  grid-column: 2;
+  background: #198754;
+}
+
+.left {
+  grid-column: 1;
+  background: #fd7e14;
+}
+
+.stop {
+  grid-column: 2;
+  background: #dc3545;
+}
+
+.right {
+  grid-column: 3;
+  background: #fd7e14;
+}
+
+.backward {
+  grid-column: 2;
+  background: #198754;
+}
+
+.section-title {
+  font-size: 16px;
+  margin: 18px 0 10px;
+  color: #cfd8dc;
+}
+
+.small-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.relay-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.speed-btn {
+  background: #6f42c1;
+}
+
+.relay-on {
+  background: #20c997;
+}
+
+.relay-off {
+  background: #6c757d;
+}
+
+.lock {
+  background: #dc3545;
+}
+
+.unlock {
+  background: #198754;
+}
+
+.log {
+  margin-top: 16px;
+  background: #000;
+  border-radius: 10px;
+  padding: 12px;
+  height: 130px;
+  overflow-y: auto;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  color: #00ff88;
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #b0bec5;
+  line-height: 1.5;
+}

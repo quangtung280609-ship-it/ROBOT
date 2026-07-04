@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robot HC-06 BLE Controller</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <h1>Robot HC-06 BLE Controller</h1>
+
+    <div id="status" class="status disconnected">
+      Chưa kết nối
+    </div>
+
+    <div class="connect-row">
+      <button class="connect-btn" onclick="connectBLE()">Kết nối HC-06</button>
+      <button class="disconnect-btn" onclick="disconnectBLE()">Ngắt</button>
+    </div>
+
+    <div class="section-title">Điều khiển di chuyển</div>
+
+    <div class="control-grid">
+      <button class="forward move-btn" data-cmd="F">▲</button>
+
+      <button class="left move-btn" data-cmd="L">◀</button>
+      <button class="stop" onclick="sendCommand('S')">STOP</button>
+      <button class="right move-btn" data-cmd="R">▶</button>
+
+      <button class="backward move-btn" data-cmd="B">▼</button>
+    </div>
+
+    <div class="section-title">Tốc độ</div>
+
+    <div class="small-grid">
+      <button class="speed-btn" onclick="sendCommand('3')">- Speed</button>
+      <button class="speed-btn" onclick="sendCommand('2')">+ Speed</button>
+      <button class="speed-btn" onclick="sendCommand('4')">MAX</button>
+    </div>
+
+    <div class="section-title">Relay</div>
+
+    <div class="relay-grid">
+      <button class="relay-on" onclick="sendCommand('5')">Relay 1 ON</button>
+      <button class="relay-off" onclick="sendCommand('7')">Relay 1 OFF</button>
+
+      <button class="relay-on" onclick="sendCommand('8')">Relay 2 ON</button>
+      <button class="relay-off" onclick="sendCommand('9')">Relay 2 OFF</button>
+    </div>
+
+    <div class="section-title">Trạng thái robot</div>
+
+    <div class="relay-grid">
+      <button class="lock" onclick="sendCommand('0')">Khóa robot</button>
+      <button class="unlock" onclick="sendCommand('1')">Mở robot</button>
+    </div>
+
+    <div id="log" class="log"></div>
+
+    <div class="note">
+      Giữ nút tiến/lùi/trái/phải để robot chạy. Thả tay ra web sẽ gửi lệnh S để dừng.
+      Nếu không thấy HC-06, module của bạn có thể là Bluetooth Classic chứ không phải BLE.
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
